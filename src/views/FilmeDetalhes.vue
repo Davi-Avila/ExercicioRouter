@@ -1,6 +1,6 @@
 <template>
   <div>
-    <button class="btn btn-outline-secondary mb-3" @click="$router.back()">← Voltar</button>
+    <button class="btn btn-outline-secondary mb-3" @click="">← Voltar</button>
 
     <div v-if="loading" class="text-center py-5">
       <div class="spinner-border"></div>
@@ -27,9 +27,9 @@
 
             <dt class="col-sm-3">Diretor</dt>
             <dd class="col-sm-9">
-              <RouterLink v-if="filme.idDiretor" :to="`/diretores/${filme.idDiretor}`">
+              <a v-if="filme.idDiretor" :to="`/diretores/${filme.idDiretor}`">
                 {{ filme.idDiretor }}
-              </RouterLink>
+              </a>
               <span v-else>—</span>
             </dd>
           </dl>
@@ -43,18 +43,22 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
 import { filmeService } from '@/services/api'
 import type Filme from '@/interfaces/Filme'
 
-const route  = useRoute()
 const filme  = ref<Filme | null>(null)
 const loading = ref(true)
 const erro    = ref('')
 
+function voltar() {
+
+}
+
 onMounted(async () => {
   try {
-    const resFilme = await filmeService.getById(route.params.id)
+    //preencher id com parâmetro da rota
+    const id = "1"
+    const resFilme = await filmeService.getById(id)
     filme.value    = resFilme.data
   } catch {
     erro.value = 'Erro ao carregar dados do filme.'

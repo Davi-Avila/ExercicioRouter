@@ -35,9 +35,9 @@
           <td>{{ filme.duracao }} min</td>
           <td>{{ filme.idDiretor || '—' }}</td>
           <td>
-            <RouterLink :to="`/filmes/${filme.idFilme}`" class="btn btn-sm btn-outline-info me-1">
+            <a :to="`/filmes/${filme.idFilme}`" class="btn btn-sm btn-outline-info me-1">
               Ver
-            </RouterLink>
+            </a>
             <button class="btn btn-sm btn-outline-warning me-1" @click="abrirModal(filme)">
               Editar
             </button>

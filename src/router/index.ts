@@ -7,11 +7,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    { path: '/',                  redirect: '/filmes' },
-  { path: '/filmes',            component: FilmesLista },
-  { path: '/filmes/:id',        component: FilmeDetalhes },
-  { path: '/diretores',         component: DiretoresLista },
-  { path: '/diretores/:id',     component: DiretorDetalhes },
+    
   ],
 })
 

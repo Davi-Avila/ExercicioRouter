@@ -1,6 +1,6 @@
 <template>
   <div>
-    <button class="btn btn-outline-secondary mb-3" @click="$router.back()">← Voltar</button>
+    <button class="btn btn-outline-secondary mb-3" @click="voltar">← Voltar</button>
 
     <div v-if="loading" class="text-center py-5">
       <div class="spinner-border"></div>
@@ -48,9 +48,9 @@
             <td>{{ filme.ano }}</td>
             <td>{{ filme.duracao }} min</td>
             <td>
-              <RouterLink :to="`/filmes/${filme.idFilme}`" class="btn btn-sm btn-outline-info">
+              <a :to="`/filmes/${filme.idFilme}`" class="btn btn-sm btn-outline-info">
                 Ver
-              </RouterLink>
+              </a>
             </td>
           </tr>
         </tbody>
@@ -61,20 +61,25 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
+
 import { diretorService } from '@/services/api' 
 import type Diretor from '@/interfaces/Diretor'
 import type Filme from '@/interfaces/Filme'
 
-const route = useRoute()
+
 const diretor = ref<Diretor | null>(null)
 const filmes = ref([] as Filme[])
 const loading = ref(true)
 const erro = ref('')
 
+function voltar() {
+
+}
+
 onMounted(async () => {
   try {
-    const id = route.params.id
+    //preencher id com parâmetro da rota
+    const id = "1"
     const res = await diretorService.getById(id)
     const response = await diretorService.getFilmesByDiretor(id)
     diretor.value = res.data

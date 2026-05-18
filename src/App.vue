@@ -5,10 +5,10 @@
       <div class="collapse navbar-collapse">
         <ul class="navbar-nav gap-2">
           <li class="nav-item">
-            <RouterLink class="nav-link" active-class="active" to="/filmes">Filmes</RouterLink>
+            <a class="nav-link" active-class="active" to="/filmes">Filmes</a>
           </li>
           <li class="nav-item">
-            <RouterLink class="nav-link" active-class="active" to="/diretores">Diretores</RouterLink>
+            <a class="nav-link" active-class="active" to="/diretores">Diretores</a>
           </li>
         </ul>
       </div>
