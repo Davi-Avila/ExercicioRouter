@@ -102,17 +102,17 @@
 <script setup lang="ts">
 import { ref, onMounted, useTemplateRef } from 'vue'
 import { Modal } from 'bootstrap'
-import { filmeService, diretorService } from '@/services/api.ts'
+import { filmeService, diretorService } from '@/services/api'
 import type Filme from '@/interfaces/Filme'
 import type Diretor from '@/interfaces/Diretor'
 
-const filmes   = ref([] as Filme[])
+const filmes = ref([] as Filme[])
 const diretores = ref([] as Diretor[])
-const loading  = ref(true)
+const loading = ref(true)
 const salvando = ref(false)
-const erro     = ref('')
-const modalEl  = useTemplateRef('modalEl')
-let modal: any     = null
+const erro = ref('')
+const modalEl = useTemplateRef('modalEl')
+let modal: any = null
 
 const form = ref({} as Filme)
 
@@ -163,7 +163,7 @@ async function salvar() {
   }
 }
 
-async function excluir(id:number) {
+async function excluir(id: number) {
   if (!confirm('Deseja excluir este filme?')) return
   await filmeService.remove(id)
   await carregarFilmes()

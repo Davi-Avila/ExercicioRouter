@@ -1,6 +1,6 @@
 <template>
   <div>
-    <button class="btn btn-outline-secondary mb-3" @click="voltar">← Voltar</button>
+    <button class="btn btn-outline-secondary mb-3" @click="voltar()">← Voltar</button>
 
     <div v-if="loading" class="text-center py-5">
       <div class="spinner-border"></div>
@@ -62,9 +62,10 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 
-import { diretorService } from '@/services/api' 
+import { diretorService } from '@/services/api'
 import type Diretor from '@/interfaces/Diretor'
 import type Filme from '@/interfaces/Filme'
+import { useRouter } from 'vue-router'
 
 
 const diretor = ref<Diretor | null>(null)
@@ -73,7 +74,11 @@ const loading = ref(true)
 const erro = ref('')
 
 function voltar() {
+  const router = useRouter()
 
+  function voltar() {
+    router.push('/')
+  }
 }
 
 onMounted(async () => {

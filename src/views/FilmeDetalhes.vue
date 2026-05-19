@@ -1,6 +1,6 @@
 <template>
   <div>
-    <button class="btn btn-outline-secondary mb-3" @click="">← Voltar</button>
+    <button class="btn btn-outline-secondary mb-3" @click="voltar()">← Voltar</button>
 
     <div v-if="loading" class="text-center py-5">
       <div class="spinner-border"></div>
@@ -36,7 +36,7 @@
         </div>
       </div>
 
-      
+
     </template>
   </div>
 </template>
@@ -45,13 +45,15 @@
 import { ref, onMounted } from 'vue'
 import { filmeService } from '@/services/api'
 import type Filme from '@/interfaces/Filme'
+import { useRouter } from 'vue-router'
 
-const filme  = ref<Filme | null>(null)
+const filme = ref<Filme | null>(null)
 const loading = ref(true)
-const erro    = ref('')
+const erro = ref('')
+const router = useRouter()
 
 function voltar() {
-
+  router.push('/')
 }
 
 onMounted(async () => {
@@ -59,7 +61,7 @@ onMounted(async () => {
     //preencher id com parâmetro da rota
     const id = "1"
     const resFilme = await filmeService.getById(id)
-    filme.value    = resFilme.data
+    filme.value = resFilme.data
   } catch {
     erro.value = 'Erro ao carregar dados do filme.'
   } finally {
